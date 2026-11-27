@@ -1,14 +1,43 @@
-import typography from '@tailwindcss/typography'
-const v = (n) => `rgb(var(--${n}) / <alpha-value>)`
+
+/** @type {import('tailwindcss').Config} */
+
 export default {
   darkMode: 'class',
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+
+  content: [
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
+  ],
+
   theme: {
     extend: {
-      fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
-      colors: { bg: v('bg'), surface: v('surface'), raised: v('raised'), line: v('line'), ink: v('ink'), muted: v('muted'), brand: v('brand'), 'brand-soft': v('brand-soft'), ok: v('ok'), bad: v('bad') },
-      boxShadow: { panel: '0 1px 2px rgb(var(--shadow) / .06), 0 10px 28px -14px rgb(var(--shadow) / .22)' },
+      colors: {
+        bg: 'rgb(var(--bg) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        raised: 'rgb(var(--raised) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+
+        brand: 'rgb(var(--brand) / <alpha-value>)',
+        'brand-soft': 'rgb(var(--brand-soft) / <alpha-value>)',
+
+        ok: 'rgb(var(--ok) / <alpha-value>)',
+        bad: 'rgb(var(--bad) / <alpha-value>)',
+      },
+
+      boxShadow: {
+        panel: '0 2px 12px rgb(var(--shadow) / 0.05)',
+      },
+
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
     },
   },
-  plugins: [typography],
+
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
 }
